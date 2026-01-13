@@ -1,0 +1,27 @@
+name: Google Indexer Multi-Conta
+
+on:
+  schedule:
+    # Roda todos os dias às 03:00 AM UTC
+    - cron: '0 3 * * *'
+  workflow_dispatch: # Permite rodar MANUALMENTE pelo painel do GitHub
+
+jobs:
+  indexar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v3
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: openssl, curl, simplexml
+
+      - name: Executar Indexador Multi-Conta
+        env:
+          GOOGLE_CREDENTIALS_1: ${{ secrets.GOOGLE_CREDENTIALS_1 }}
+          GOOGLE_CREDENTIALS_2: ${{ secrets.GOOGLE_CREDENTIALS_2 }}
+        run: php github_multi_indexer.php
